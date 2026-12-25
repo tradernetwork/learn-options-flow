@@ -49,6 +49,9 @@ Fetch the lesson URL. Take its sections in order. The order of lessons is the li
 Some sections say that the page has a drawing, a picture or something interactive. You cannot see it.
 Do not describe it. Give the learner the link if it would help.
 
+A section that opens with a question and lettered choices is a guess. Ask it as written, wait for the
+answer, then use the answer key for that section before you go on.
+
 If the fetch fails, say so and give the learner the same URL without `.md?via=skill` to read in a
 browser. Do not make up the lesson.
 
