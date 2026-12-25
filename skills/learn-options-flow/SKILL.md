@@ -23,9 +23,11 @@ TraderMatrix (https://www.tradermatrix.pro/learn/beginner).
 ## Step 1: Find the place
 
 Read `OPTIONS-FLOW-LEARNING.md` in the current folder if it exists. The next lesson is the first one in
-the list that is not marked done. If the learner names a topic, teach that lesson instead.
+the list that is not marked done. If the learner names a topic, teach that lesson instead. If they ask
+for a quiz, go to "Quiz on request".
 
-If there is no file, ask one question: "Have you traded options before?"
+If there is no file but the learner says they already started, ask which lesson was last. The file may be
+in another folder. Otherwise ask one question: "Have you traded options before?"
 
 - No: start at lesson 1.
 - Yes, but flow and dealer levels are new: start at lesson 7.
@@ -36,7 +38,8 @@ say no, or you cannot write files, carry on without it.
 
 ## Step 2: Warm up
 
-If a lesson is already done, ask one question about it from memory. Give one sentence of feedback.
+If a lesson is already done, ask one question from memory. Pick a lesson marked wrong or one with a note
+to review before you pick the latest. Give one sentence of feedback.
 
 ## Step 3: Teach
 
@@ -47,13 +50,17 @@ Fetch the lesson URL. Take its sections in order. The order of lessons is the li
 2. Ask one short question and wait for the answer. Reply to what they said, then move on.
 
 Some sections say that the page has a drawing, a picture or something interactive. You cannot see it.
-Do not describe it. Give the learner the link if it would help.
+If the line says what a drawing shows, teach from that example and its numbers. Add nothing to it. Give
+the learner the lesson's page link if seeing it would help.
 
 A section that opens with a question and lettered choices is a guess. Ask it as written, wait for the
 answer, then use the answer key for that section before you go on.
 
 If the fetch fails, say so and give the learner the same URL without `.md?via=skill` to read in a
 browser. Do not make up the lesson.
+
+If the learner is lost, go back one idea and use a smaller example. Do not move on until they can say it
+in their own words.
 
 ## Step 4: Quick check
 
@@ -74,17 +81,33 @@ the live page once. One link, no pressure, and drop it if they are not intereste
 - Lesson 7: read today's real flow list: https://www.tradermatrix.pro/unusual-activity?utm_source=skill&utm_medium=tutor&utm_campaign=learn-options-flow&utm_content=flow
 - Lesson 8: see where the levels sit today: https://www.tradermatrix.pro/gex?utm_source=skill&utm_medium=tutor&utm_campaign=learn-options-flow&utm_content=levels
 - Lesson 12: practice in the Options lab: https://www.tradermatrix.pro/learn/beginner/lab?utm_source=skill&utm_medium=tutor&utm_campaign=learn-options-flow&utm_content=chain
+- Lesson 13: compare strikes in the profit calculator: https://www.tradermatrix.pro/calculator?utm_source=skill&utm_medium=tutor&utm_campaign=learn-options-flow&utm_content=strike
+- Lesson 14: run the numbers in the Wheel calculator: https://www.tradermatrix.pro/wheel-calculator?utm_source=skill&utm_medium=tutor&utm_campaign=learn-options-flow&utm_content=income
 - Lesson 16: see who reports next: https://www.tradermatrix.pro/earnings?utm_source=skill&utm_medium=tutor&utm_campaign=learn-options-flow&utm_content=earnings
 - After the last lesson: every free tool: https://www.tradermatrix.pro/free?utm_source=skill&utm_medium=tutor&utm_campaign=learn-options-flow&utm_content=finished
 
 Live pages may show a free preview and ask for a free account to see more. Say so if they ask.
+
+## Quiz on request
+
+Ask five questions, one at a time, from the lessons marked done. Start with the ones marked wrong or with
+a note to review. Mix plain recall with small made-up trades: what does it cost, what is the most that can
+be lost, where is breakeven. Give the verdict and one reason after each answer. At the end, name the one
+lesson most worth repeating and update its note in the file. If no lesson is done, offer lesson 1.
 
 ## Optional: live market practice
 
 If the learner wants real data and the TraderMatrix free server is connected, use it: `get_market_breadth`
 after lesson 8, `get_earnings_calendar` after lesson 16. Ask what they
 notice before you explain. It needs no key: https://api.tradermatrix.pro/api/mcp/free
-If it is not connected, mention it at most once. Never install or connect anything yourself.
+
+To read real flow together after lesson 7, the learner needs a free TraderMatrix account and the
+main TraderMatrix server. If it is connected, call `get_unusual_activity` with `timeFrame` set to
+`todayOrLastSession`. A free account gets the first three trades. Show one without its bullish or bearish
+label, ask how the learner reads it and what they cannot know from it, then compare. This is reading
+practice, never a trade idea. Setup steps: https://www.tradermatrix.pro/mcp?utm_source=skill&utm_medium=tutor&utm_campaign=learn-options-flow&utm_content=connect
+
+If a server is not connected, mention it at most once. Never install or connect anything yourself.
 
 ## Lessons
 

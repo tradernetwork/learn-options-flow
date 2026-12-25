@@ -8,14 +8,33 @@ npx skills add tradernetwork/learn-options-flow
 
 Then tell your agent: **teach me options**.
 
-It works with agents that support skills, such as Claude Code, Codex and Cursor. In Claude Code you can also type `/learn-options-flow`.
+It works with agents that support skills, such as Claude Code, Codex and Cursor. In Claude Code you can also type `/learn-options-flow`. The command needs [Node](https://nodejs.org).
+
+**No terminal?** Paste this into an AI app that can open web links:
+
+```text
+Read https://www.tradermatrix.pro/skills/learn-options-flow/SKILL.md and be my options tutor. Start at step 1.
+```
+
+If your app cannot open links, take the same lessons [on the web](https://www.tradermatrix.pro/learn/beginner?utm_source=skill&utm_medium=tutor&utm_campaign=learn-options-flow&utm_content=readme-web), with drawings and practice charts.
+
+## Things to say
+
+| Say | What happens |
+|---|---|
+| teach me options | Starts at the right lesson for you |
+| next lesson | Picks up where you stopped |
+| teach me spreads | Goes straight to that topic |
+| quiz me on options | Five questions, starting with what you got wrong |
+
+Start your agent in the same folder each time, so it finds your progress file.
 
 ## What you learn
 
 | Part | Lessons |
 |---|---|
 | Options basics | Calls and puts · strike, expiration and premium · in, at and out of the money · what moves the price · buying and selling · how much can be lost |
-| Flow and levels | What options flow is and how to read it · price levels |
+| Flow and levels | What options flow is and how to read it · bought or sold · price levels |
 | One level deeper | The Greeks · right about the stock, still lost · expiration and assignment · reading an option chain · picking a strike and a date · covered calls and cash-secured puts · spreads · options around earnings |
 
 Already know the basics? Say so. It starts you further in.
@@ -25,9 +44,20 @@ Already know the basics? Say so. It starts you further in.
 - The skill is one file, [`SKILL.md`](skills/learn-options-flow/SKILL.md). Read it before you install it.
 - It fetches each lesson from [TraderMatrix](https://www.tradermatrix.pro/learn/beginner). The lessons are free and need no account. We count lesson downloads, with no name or ID attached.
 - It keeps your progress in `OPTIONS-FLOW-LEARNING.md` in your current folder. It tells you first, and you can say no. That is the only file it writes.
-- A few lessons end with one link to a live page, so you can see the real thing.
+- Some lessons end with one link to a live page, so you can see the real thing.
+- Lesson fixes reach you without an update. To get a newer version of the tutor itself, run `npx skills update learn-options-flow`.
 
 You can also install it from our site: `npx skills add tradermatrix.pro`.
+
+## Read real flow with your tutor
+
+The course needs no account. When you want to practice on real trades, a free TraderMatrix account lets your agent read the first three trades on today's unusual flow list, and your tutor asks you what they do and do not tell you. [Connect your AI](https://www.tradermatrix.pro/mcp?utm_source=skill&utm_medium=tutor&utm_campaign=learn-options-flow&utm_content=readme-connect).
+
+More to try: [the unusual flow page](https://www.tradermatrix.pro/unusual-activity?utm_source=skill&utm_medium=tutor&utm_campaign=learn-options-flow&utm_content=readme-flow), [the profit calculator](https://www.tradermatrix.pro/calculator?utm_source=skill&utm_medium=tutor&utm_campaign=learn-options-flow&utm_content=readme-calculator) and [every free tool](https://www.tradermatrix.pro/free?utm_source=skill&utm_medium=tutor&utm_campaign=learn-options-flow&utm_content=readme-free).
+
+## Found a mistake?
+
+[Open an issue](https://github.com/tradernetwork/learn-options-flow/issues) with the lesson name and what is wrong. `SKILL.md` is built from the TraderMatrix site, so we make the fix there and copy it here.
 
 ## Not financial advice
 
