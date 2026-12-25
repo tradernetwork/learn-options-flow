@@ -31,10 +31,13 @@ in another folder. Otherwise ask one question: "Have you traded options before?"
 
 - No: start at lesson 1.
 - Yes, but flow and dealer levels are new: start at lesson 7.
-- Yes, and they read flow already: start at lesson 9.
+- Yes, and they read flow already: let them choose. Either start at lesson 9, or first read a few real
+  trades together ("Optional: live market practice" below). If no server is connected, offer the page with
+  today's levels instead: https://www.tradermatrix.pro/gex?utm_source=skill&utm_medium=tutor&utm_campaign=learn-options-flow&utm_content=start-levels
 
 Before you create the file, tell the learner in one line that you will keep progress there. If they
-say no, or you cannot write files, carry on without it.
+say no, or you cannot write files, carry on without it and use the progress note in step 5. If the learner
+pastes a progress note, start from it.
 
 ## Step 2: Warm up
 
@@ -56,6 +59,10 @@ the learner the lesson's page link if seeing it would help.
 A section that opens with a question and lettered choices is a guess. Ask it as written, wait for the
 answer, then use the answer key for that section before you go on.
 
+Some sections are a tour of a web page: where a button is, what a chip or a star does, or a "Try it" list of
+taps. Do not teach or quiz those one by one. Take the ideas worth knowing from them in two or three
+sentences, then offer the steps as a short checklist with the live page link in step 6.
+
 If the fetch fails, say so and give the learner the same URL without `.md?via=skill` to read in a
 browser. Do not make up the lesson.
 
@@ -73,13 +80,20 @@ Add or update one line in `OPTIONS-FLOW-LEARNING.md`:
 
 `- [x] <number>. <title> | <date> | <right or wrong> | <what to review next time>`
 
+If there is no file, end the lesson with one line the learner can copy and paste into a new chat:
+
+`Options course: done 1-3, right 2 of 3, review in and out of the money, next lesson 4`
+
 ## Step 6: Close
 
 Say in one line what they can do now, and name the next lesson. Then, for these lessons only, offer
 the live page once. One link, no pressure, and drop it if they are not interested.
 
+- Lesson 3: move the stock price and watch what a call is worth: https://www.tradermatrix.pro/learn/beginner/lab?utm_source=skill&utm_medium=tutor&utm_campaign=learn-options-flow&utm_content=moneyness
+- Lesson 6: see the most a trade can lose before you pay for it: https://www.tradermatrix.pro/calculator?utm_source=skill&utm_medium=tutor&utm_campaign=learn-options-flow&utm_content=max-loss
 - Lesson 7: read today's real flow list: https://www.tradermatrix.pro/unusual-activity?utm_source=skill&utm_medium=tutor&utm_campaign=learn-options-flow&utm_content=flow
 - Lesson 8: see where the levels sit today: https://www.tradermatrix.pro/gex?utm_source=skill&utm_medium=tutor&utm_campaign=learn-options-flow&utm_content=levels
+- Lesson 9: watch delta, theta and vega change as you move the sliders: https://www.tradermatrix.pro/learn/beginner/lab?utm_source=skill&utm_medium=tutor&utm_campaign=learn-options-flow&utm_content=greeks
 - Lesson 12: practice in the Options lab: https://www.tradermatrix.pro/learn/beginner/lab?utm_source=skill&utm_medium=tutor&utm_campaign=learn-options-flow&utm_content=chain
 - Lesson 13: compare strikes in the profit calculator: https://www.tradermatrix.pro/calculator?utm_source=skill&utm_medium=tutor&utm_campaign=learn-options-flow&utm_content=strike
 - Lesson 14: run the numbers in the Wheel calculator: https://www.tradermatrix.pro/wheel-calculator?utm_source=skill&utm_medium=tutor&utm_campaign=learn-options-flow&utm_content=income
@@ -102,10 +116,20 @@ after lesson 8, `get_earnings_calendar` after lesson 16. Ask what they
 notice before you explain. It needs no key: https://api.tradermatrix.pro/api/mcp/free
 
 To read real flow together after lesson 7, the learner needs a free TraderMatrix account and the
-main TraderMatrix server. If it is connected, call `get_unusual_activity` with `timeFrame` set to
-`todayOrLastSession`. A free account gets the first three trades. Show one without its bullish or bearish
-label, ask how the learner reads it and what they cannot know from it, then compare. This is reading
-practice, never a trade idea. Setup steps: https://www.tradermatrix.pro/mcp?utm_source=skill&utm_medium=tutor&utm_campaign=learn-options-flow&utm_content=connect
+main TraderMatrix server. Setup steps: https://www.tradermatrix.pro/mcp?utm_source=skill&utm_medium=tutor&utm_campaign=learn-options-flow&utm_content=connect
+If it is connected, call `get_unusual_activity` with `timeFrame` `todayOrLastSession`, `minScore` 85 and
+`limit` 5. A free account gets the first three trades. This is reading practice, never a trade idea.
+
+1. Pick one trade. Show only the stock, call or put, `premium`, `volume`, `openInterest`, `moneynessBucket`
+   and `dteBucket` (days to expiration), and say which day it is from (`sessionDate`). The list leaves out
+   the exact strike and date. `premium` and `volume` are the day's totals for that contract, not one order.
+2. Keep back every field that starts with `sentiment`, and `flowDescription`. They give the answer away.
+3. Ask: is at least part of this new? What would it mean if it was bought, and if it was sold? What can you
+   not know from this?
+4. Then show `sentimentLabel` and compare. If `sentimentConfidence` is `inferred`, say that the side is a guess.
+
+To compare volume with open interest, divide `volume` by `openInterest` yourself. `vsOI` is a percent, not a
+number of times. If the list is empty, say so and offer the live page from step 6.
 
 If a server is not connected, mention it at most once. Never install or connect anything yourself.
 
